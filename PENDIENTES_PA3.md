@@ -10,12 +10,10 @@ Las dos URLs ya están en la portada del Word y en la sección 3.6.
 ## 2. Captura WAVE: HECHA
 WAVE sobre el sitio publicado en Inicio, Ventas y Agregar venta: antes 1 error (referencia ARIA rota), después 0 errores, 0 contraste y 0 alertas, AIM 10/10. Ya está en el informe (sección 5) y en la diapositiva 4.
 
-## 3. Prueba con usuarios: HECHA, falta el SUS
-Hay 3 sesiones grabadas (U1 celular, U2 discapacidad auditiva real, U3 bodega propia). Ya están en el informe (sección 6) y en el PPT (diapositiva 5): efectividad 100 %, tiempos medidos en los videos y las respuestas de la entrevista.
-Falta:
-1. **El SUS de los tres**: que cada uno responda las 10 preguntas (la hoja `PRUEBA_CON_USUARIOS.html` o el formulario del PA2). Pasen las respuestas y se calcula e incluye.
-2. Confirmar dos datos marcados {{confirmar}} en 6.2: ocupación de U1 (se dijo «ama de casa, no tengo negocio propio») y bodega de U3.
-3. Guardar los videos como evidencia (una por usuario). Si se suben a YouTube o Drive, que sean «no listados».
+## 3. Prueba con usuarios: HECHA con 2 personas
+U1 (40 años, negocio propio, celular) y U2 (22 años, discapacidad auditiva, laptop). Datos del CSV de la hoja (`evidencia/prueba/pruebas_pa3.csv`): efectividad 100 %, tarea en 34,3 y 53,4 s, SUS 92,5 y 87,5. Ya están en el informe (sección 6, Anexo B) y en la diapositiva 5.
+Falta confirmar con quien llenó la hoja que en U2 no se usó un lector de pantalla (la hoja marcó «lector»; se trata de discapacidad auditiva).
+Guardar los videos como evidencia (una por usuario); si se suben a YouTube o Drive, «no listados».
 
 ## 4. Video demo de 3 minutos
 **Ya hay uno:** `evidencia/video/demo_3min.mp4` (181 s), solo con teclado, con subtítulos y la tecla pulsada en pantalla: skip link, foco visible, errores de formulario, factura con consulta SUNAT, ganancias con tabla, modo sin conexión y aviso de cambios sin guardar. No tiene voz: la consigna no la exige, pero si quieren, grábenle su voz encima.

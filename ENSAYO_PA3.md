@@ -6,8 +6,8 @@ Reparto sugerido: **Diego** diapositivas 1 a 5, **Lindel** de la 6 a la 9 y la d
 1. **Portada (30 s).** MercaTab: una app para que dueños de bodegas registren ventas y vean su ganancia, aunque no tengan internet. Hoy: del Figma al código, accesibilidad y prueba con usuarios.
 2. **Del Figma al código (1,5 min).** Mismo diseño, corregido con los hallazgos del PA2: botón verde a contorno (el verde daba contraste 2,83:1), ícono propio para Registrar venta, íconos de editar y eliminar de 44 px, valores en el gráfico.
 3. **Accesibilidad (2 min).** Los 11 criterios de la guía, no solo 8. Mostrar tres: foco visible (`:focus-visible`), skip link, aria-label en íconos. Decir dónde está cada uno en el código.
-4. **axe (1 min).** axe-core, 0 violaciones en 10 pantallas. Además se midió tamaño táctil, texto mínimo y reflow a 320 px. Decir con claridad que la captura con la extensión WAVE o axe DevTools [completar cuando esté].
-5. **Prueba con usuarios (2 min).** [completar con los datos finales que confirmen]. Decir lo que se midió y lo que no.
+4. **axe (1 min).** axe-core, 0 violaciones en 10 pantallas. Además se midió tamaño táctil, texto mínimo y reflow a 320 px. WAVE sobre el sitio publicado: primero 1 error (referencia ARIA rota), corregido, y después 0 errores, 0 contraste y 0 alertas, AIM 10/10.
+5. **Prueba con usuarios (2 min).** Dos personas: U1 (40 años, negocio propio, celular) y U2 (22 años, discapacidad auditiva, laptop). Efectividad 100 %, tarea en 34 y 53 s, SUS 92,5 y 87,5 (promedio 90, excelente). Una duda: U2 fue primero a Ventas. Decir con claridad que son dos personas y que ninguna tiene las limitaciones de Don Teo.
 6. **Hallazgos (1,5 min).** Tres barreras del código real: contraste del verde, enlaces de 20 px, scroll horizontal a 320 px. Y la de Ventas: 80 botones antes de la barra de navegación, corregida con «Mostrar más».
 7. **Demo (3 min).** Solo teclado: primer Tab = skip link, Registrar venta, producto y cantidad, factura, RUC de ejemplo, Consultar SUNAT, comprobante, Ganancias. Luego Perfil → Simular sin conexión.
 8. **Ciclo DCU (30 s).** Problema → PA1 → PA2 → PA3, probar, detectar, corregir.

@@ -62,6 +62,8 @@
       <label class="opcion"><input type="checkbox" name="ctx_teclado"> Solo Tab y Enter</label>
       <label class="opcion"><input type="checkbox" name="ctx_zoom"> Zoom al 200 %</label>
       <label class="opcion"><input type="checkbox" name="ctx_lector"> Lector de pantalla</label>
+      <label class="opcion"><input type="checkbox" name="ctx_auditiva"> Discapacidad auditiva</label>
+      <label class="opcion"><input type="checkbox" name="ctx_otra"> Otra condición</label>
       <label class="opcion"><input type="checkbox" name="ctx_ninguno"> Ninguno</label>
     </fieldset>
   </section>
@@ -214,7 +216,7 @@ function csv() {
     ...SUS_Q.map((_, i) => 'sus' + (i + 1)), 'sus_puntaje', 'sus_interpretacion', 'entrevista_dificil', 'entrevista_cambiaria', 'entrevista_confianza', 'exploracion', 'errores_detalle'];
   const celda = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const filas = guardados().map(d => {
-    const contexto = ['una_mano', 'teclado', 'zoom', 'lector', 'ninguno'].filter(k => d['ctx_' + k]).join(' + ');
+    const contexto = ['una_mano', 'teclado', 'zoom', 'lector', 'auditiva', 'otra', 'ninguno'].filter(k => d['ctx_' + k]).join(' + ');
     const consent = [d.consent_verbal && 'verbal', d.consent_escrito && 'escrito'].filter(Boolean).join(' + ');
     return [d.codigo, d.fecha, d.edad, d.ocupacion, d.perfil, d.dispositivo, contexto, consent, d.tiempo_tarea_s, d.pasos, d.efectividad, d.errores.length,
       ...d.sus.map(v => v ?? ''), d.sus_puntaje, d.sus_puntaje === '' ? '' : susTexto(d.sus_puntaje), d.ent1, d.ent2, d.ent3, d.exploracion,

@@ -141,6 +141,12 @@ def numero_pagina(seccion):
 IM = lambda *rutas: os.path.join(EV, *rutas)
 resumen_axe = json.load(open(IM("axe", "resumen.json"), encoding="utf-8"))
 flujos = [l[6:].strip() for l in open(IM("flujos.txt"), encoding="utf-8").read().split("\n") if l.startswith("OK ")]
+import csv
+PRU = {r["codigo"]: r for r in csv.DictReader(open(IM("prueba", "pruebas_pa3.csv"), encoding="utf-8-sig"))}
+C = lambda x: str(x).replace(".", ",")
+T1, T2 = float(PRU["U1"]["tiempo_tarea_s"]), float(PRU["U2"]["tiempo_tarea_s"])
+S1, S2 = float(PRU["U1"]["sus_puntaje"]), float(PRU["U2"]["sus_puntaje"])
+TM, SM = round((T1 + T2) / 2 + 1e-9, 1), round((S1 + S2) / 2 + 1e-9, 1)
 contraste = [l for l in open(IM("contraste.txt"), encoding="utf-8").read().split("\n") if l[:2] in ("OK", "FA")]
 
 # ============ PORTADA ============
@@ -328,8 +334,8 @@ figura(IM("pantallas", "reflow_320.png"), 4.0, "Figura 5. Pantalla Ventas a 320 
 
 # ============ 6. VALIDACIÓN ============
 H("6. Validación con usuarios")
-P("Se probó el sistema publicado con tres personas a inicios de noviembre de 2026: dos sin condición de accesibilidad (U1 y U3) y una con discapacidad auditiva real (U2). "
-  "Las sesiones se grabaron, con el consentimiento verbal dado al inicio de cada una. Los datos salen de esos videos y de las respuestas que cada participante dio durante la sesión.", "j")
+P("Se probó el sistema publicado con dos personas a inicios de noviembre de 2026: una adulta con negocio propio (U1) y una estudiante con discapacidad auditiva real (U2). "
+  "Las sesiones se grabaron, con el consentimiento verbal dado al inicio de cada una. El tiempo, los pasos, el SUS y la entrevista salen de la hoja de prueba que se llenó en cada sesión y se cotejaron con los videos.", "j")
 H("6.1 Protocolo", 2)
 tabla([["Fase", "Duración", "Qué se hace"],
        ["1. Bienvenida", "2 min", "Se explica que se evalúa el sistema, no a la persona, y se obtiene consentimiento"],
@@ -337,51 +343,52 @@ tabla([["Fase", "Duración", "Qué se hace"],
        ["3. Exploración libre", "3-5 min", "El participante navega y comenta lo que observa"],
        ["4. Entrevista", "5 min", "¿Qué fue lo más difícil? ¿Qué cambiarías? ¿Confiarías en este sistema?"],
        ["5. SUS", "2 min", "Cuestionario SUS de 10 preguntas"]], [3.4, 2.2, 10.4], 9.5)
-P("U1 usó un celular; U2 y U3 usaron una computadora con Chrome. A U2 la tarea se le dio también por escrito, por su discapacidad auditiva. "
-  "En las tres sesiones se pidió pensar en voz alta y el facilitador no ayudó durante la tarea.", "j", 11)
+P("U1 usó un celular y U2 una laptop, las dos con Chrome. A U2 la tarea se le dio también por escrito, por su discapacidad auditiva. En las dos sesiones se pidió pensar en voz alta y el facilitador no ayudó durante la tarea.", "j", 11)
 H("6.2 Participantes", 2)
 tabla([["Código", "Edad", "Ocupación y relación con los perfiles del PA1", "Contexto y dispositivo"],
-       ["U1", "40", "Ama de casa sin negocio propio {{confirmar}}. No coincide con los perfiles del PA1", "Primera vez con el sistema; celular real"],
-       ["U2", "22", "Estudiante con un pequeño negocio aparte. Relación parcial con Jimena", "Discapacidad auditiva real; laptop con Chrome"],
-       ["U3", "22", "Estudiante de Ingeniería de Sistemas con bodega propia {{confirmar}}. Coincide con Jimena", "Sin condición; computadora con Chrome"]],
+       ["U1", PRU["U1"]["edad"], "Ama de casa con negocio propio. Coincide con Jimena: atiende su negocio y usa el celular", "Sin condición de accesibilidad; celular con Chrome"],
+       ["U2", PRU["U2"]["edad"], "Estudiante con un pequeño negocio aparte. Relación parcial con Jimena", "Discapacidad auditiva real; laptop con Chrome"]],
       [1.6, 1.4, 8.0, 5.0], 9.5, centradas=(0, 1))
-P("No se publican nombres: solo código, edad, ocupación y relación con los perfiles. El consentimiento de U2, con discapacidad real, quedó grabado al inicio de su sesión.", "j", 11)
-fila_imagenes([(IM("prueba", "U1.png"), "U1 · celular en mano"), (IM("prueba", "U2.png"), "U2 · pantalla de Ganancias"), (IM("prueba", "U3.png"), "U3 · venta registrada")], 4.3, 8.0)
-P("Figura 6. Fotogramas de las sesiones (se recortaron para no mostrar rostros ni nombres).", "c", 10, cursiva=True)
+P("No se publican nombres: solo código, edad, ocupación y relación con los perfiles. El consentimiento de U2, con discapacidad real, quedó grabado al inicio de su sesión. "
+  "U1 es la persona de más edad de la prueba, pero tiene 40 años: no se probó con un bodeguero de la edad y las limitaciones de Don Teo, y se declara como limitación.", "j", 11)
+fila_imagenes([(IM("prueba", "U1.png"), "U1 · celular en mano"), (IM("prueba", "U2.png"), "U2 · pantalla de Ganancias")], 5.4, 9.5)
+P("Figura 6. Fotogramas de las sesiones (recortados para no mostrar rostros ni nombres).", "c", 10, cursiva=True)
 H("6.3 Comparativa PA2 y PA3", 2)
 tabla([["Métrica", "PA2 (Figma)", "PA3 (código)", "Observación"],
-       ["Efectividad", "100 % (3 de 3)", "100 % (3 de 3)", "Los tres completaron los 5 pasos sin ayuda"],
-       ["Eficiencia (tiempo)", "41 s, 53 s y 35 s (sesión completa)", "≈ 20 s, ≈ 27 s y ≈ 22 s (solo la tarea; promedio ≈ 23 s)", "No son comparables directamente. Frente al KLM de 14,4 s: 1,4, 1,9 y 1,5 veces"],
-       ["Satisfacción SUS", "94,2 (95, 90 y 97,5)", "{{SUS de U1, U2 y U3}}", "{{interpretación}}"],
-       ["Errores detectados", "12 (errores y dudas)", "1 duda", "Ver 6.4"]], [3.2, 3.8, 4.4, 4.6], 9.5)
-P("Cómo se midió el tiempo: se tomó de los videos, desde que el facilitador dice “empiece” hasta que aparece la ganancia en pantalla. En U2 y U3 se detectó el cambio de pantalla "
-  "en la grabación; en U1 se vio en el celular. El margen es de unos 2 segundos. No se usó cronómetro.", "j", 11)
+       ["Efectividad", "100 % (3 de 3)", "100 % (2 de 2)", "Las dos completaron los 5 pasos sin ayuda"],
+       ["Eficiencia (tiempo)", "41 s, 53 s y 35 s (sesión completa)", f"{C(T1)} s y {C(T2)} s (solo la tarea; promedio {C(TM)} s)",
+        f"No son comparables directamente. Frente al KLM de 14,4 s: {C(round(T1 / 14.4, 1))} y {C(round(T2 / 14.4, 1))} veces. U2 registró dos ventas de productos distintos"],
+       ["Satisfacción SUS", "94,2 (95, 90 y 97,5)", f"{C(S1)} y {C(S2)} (promedio {C(SM)})", "Excelente (85 o más) en los dos; no son las mismas personas ni el mismo prototipo"],
+       ["Errores detectados", "12 (errores y dudas)", "1 duda observada en el video", "La hoja registró 0 errores; la duda de U2 se describe en 6.4"]], [3.2, 3.8, 4.4, 4.6], 9.5)
+P("Cómo se midió el tiempo: con el cronómetro de la hoja de prueba, desde que el facilitador dice “empiece”. Es coherente con los videos: en U1 pasan unos 32 s entre “empiece” y la ganancia en pantalla; "
+  "en U2 el facilitador dio por terminada la tarea unos 50 s después, unos segundos tras ver la ganancia y después de registrar dos ventas.", "j", 11)
 H("6.4 Errores, observaciones y entrevista", 2)
 tabla([["Usuario", "Pantalla", "Qué pasó", "Tipo", "Solución propuesta"],
        ["U2", "Ventas", "Fue primero a la pestaña Ventas buscando registrar la venta y dijo que ahí no la registraba; después usó el botón Nueva venta",
         "Equivocación", "Mantener el registro desde Inicio; evaluar renombrar la pestaña como “Historial de ventas” y repetir la prueba"]], [1.6, 2.0, 6.4, 2.4, 3.6], 9)
-P("En U1 y U3 no se observó ningún error. U1 llenó la cantidad con el teclado numérico del celular, que aparece solo, y probó el filtro de fechas en Ganancias. "
-  "U3 exploró Productos, el selector de fechas de Ventas, Ganancias por mes y por fechas, y Perfil. U2 exploró Ventas, la edición, Ganancias con el gráfico y los filtros.", "j")
-tabla([["Pregunta", "U1", "U2", "U3"],
-       ["¿Qué fue lo más difícil?", "Nada; le parece entendible", "Nada; le parece muy intuitivo y fácil de usar", "Nada; lo más fácil fue la interfaz simple y registrar la venta directo"],
-       ["¿Qué cambiarías?", "Nada", "Nada; lo ve sencillo", "Nada; lo ve bien distribuido"],
-       ["¿Confiarías en el sistema?", "Sí; le ahorra tiempo", "Sí, lo utilizaría", "Sí; lo ve útil"]], [3.4, 4.0, 4.4, 4.2], 9)
-P("Las respuestas de la tabla son un resumen de lo dicho en los videos, no citas textuales.", "j", 10, cursiva=True)
+P("En U1 no se observó ningún error: registró la venta con el teclado numérico del celular, vio sus ganancias y probó el filtro de fechas con el calendario. "
+  "Dijo que el sistema le ayuda a ver los productos que tiene y las ganancias semanales y mensuales. U2 exploró Ventas, la edición de una venta, Ganancias con el gráfico y sus filtros.", "j")
+tabla([["Pregunta", "U1", "U2"],
+       ["¿Qué fue lo más difícil?", "Nada; le parece entendible y le ayuda bastante", "Nada; le parece muy intuitivo y fácil de usar"],
+       ["¿Qué cambiarías?", "Nada; todo le parece bien", "Nada; lo ve perfecto y sencillo"],
+       ["¿Confiarías en el sistema?", "Sí; ganan tiempo al vender y le parece muy positivo", "Sí, lo usaría"]], [3.4, 6.3, 6.3], 9)
+P("Las respuestas de la tabla son un resumen de lo escrito en la hoja y lo dicho en los videos, no citas textuales.", "j", 10, cursiva=True)
 H("6.5 Accesibilidad con la persona con discapacidad auditiva", 2)
 P("No se encontraron barreras en el sistema: no usa sonido ni video, y los mensajes de error, confirmación y estado son visuales y con texto. La barrera estuvo en el protocolo, "
   "porque las instrucciones eran habladas, y se resolvió entregando la tarea por escrito. Para próximas pruebas conviene tener el guion de la tarea escrito para todos los participantes. "
   "No hubo prueba con una persona con discapacidad visual o motora real: esos casos solo se comprobaron de forma automática (teclado, zoom y reflow, secciones 4 y 5.2).", "j")
-P("Satisfacción (SUS): {{respuestas del cuestionario SUS de U1, U2 y U3, con puntaje e interpretación}}", "j")
+P("En la hoja el contexto de U2 quedó marcado como “lector de pantalla”, pero corresponde a su discapacidad auditiva: la hoja no tenía esa opción y ya se agregó. {{Confirmar con quien llenó la hoja que no se usó un lector de pantalla}}", "j", 11)
+P(f"**Satisfacción (SUS).** U1 obtuvo {C(S1)} y U2 {C(S2)}, con promedio {C(SM)}: excelente en los dos casos. Las respuestas completas están en el Anexo B.", "j")
 
 # ============ 7. CONCLUSIONES ============
 H("7. Conclusiones DCU")
 P("**El ciclo.** El PA1 definió el problema, los perfiles y la tarea. El PA2 llevó el diseño a un prototipo de alta fidelidad y lo probó con tres personas, con 12 errores y dudas registrados. "
   "El PA3 convirtió esos hallazgos en un sistema funcional que cumple los 11 criterios de accesibilidad de la guía y pasa 29 verificaciones de flujo y teclado y la auditoría de axe sin violaciones.", "j")
 P("**¿Resolvió el problema inicial?** En lo técnico sí: el sistema permite registrar una venta, emitir un comprobante simulado y ver la ganancia sin internet y sin mouse. "
-  "Las tres personas que lo probaron completaron la tarea sin ayuda, en unos 23 segundos en promedio y con una sola duda, y las tres dijeron que lo usarían o que confiarían en él. "
-  "La satisfacción medida con el SUS queda por completar. {{Resultado del SUS}}", "j")
+  f"Las dos personas que lo probaron completaron la tarea sin ayuda ({C(T1)} y {C(T2)} s), con una sola duda, y las dos dijeron que lo usarían. El SUS fue de {C(S1)} y {C(S2)} (promedio {C(SM)}), en el rango excelente. "
+  "Con solo dos participantes es una señal alentadora, no una medición cerrada.", "j")
 P("**Limitaciones.** La conexión con SUNAT es una simulación sin validez tributaria; no hay servidor, por lo que los datos viven en un solo navegador; la auditoría de axe y las pruebas "
-  "automatizadas detectan solo una parte de los problemas y no reemplazan a las personas; solo se probó con tres personas y ninguna tenía las limitaciones motrices de Don Teo ni era un bodeguero mayor.", "j")
+  "automatizadas detectan solo una parte de los problemas y no reemplazan a las personas; solo se probó con dos personas y ninguna tenía las limitaciones motrices de Don Teo ni era un bodeguero mayor.", "j")
 P("**Qué haría diferente.** Probar en un celular real con un bodeguero mayor y no en laptop con trackpad, cronometrar solo la tarea, repetir el SUS después de las correcciones y, "
   "en un proyecto con backend, reemplazar sunat.js por un servicio autorizado de facturación electrónica.", "j")
 
@@ -389,14 +396,15 @@ P("**Qué haría diferente.** Probar en un celular real con un bodeguero mayor y
 H("8. Anexos")
 H("Anexo A. Consentimiento informado", 2)
 P("“Voy a participar en una prueba de un sistema para un trabajo del curso Interacción Hombre-Máquina de la UTP. Entiendo que se evalúa el sistema y no mi desempeño, que puedo dejar la prueba "
-  "cuando quiera y que la sesión se graba solo para el análisis del trabajo.” En las tres sesiones el consentimiento se dio de forma verbal y quedó grabado al inicio del video.", "j")
+  "cuando quiera y que la sesión se graba solo para el análisis del trabajo.” En las dos sesiones el consentimiento se dio de forma verbal y quedó grabado al inicio del video.", "j")
 H("Anexo B. Cuestionario SUS", 2)
 P("Escala de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo). Puntaje: en las preguntas impares se resta 1 a la respuesta, en las pares se resta la respuesta a 5; se suma y se multiplica por 2,5.", "j", 11)
 SUS = ["Creo que me gustaría usar esta app con frecuencia.", "Encontré que la app es innecesariamente compleja.", "Pensé que era fácil de usar.",
        "Creo que necesitaría apoyo de alguien técnico para poder usar la app.", "Las funciones de la app estaban bien integradas.", "Pensé que había demasiada inconsistencia en esta app.",
        "Imagino que la mayoría de personas aprendería a usar esta app rápidamente.", "La app me pareció muy difícil de usar.", "Me sentí muy seguro usando la app.",
        "Necesité aprender muchas cosas antes de poder usar el sistema."]
-tabla([["N.º", "Afirmación", "U1", "U2"]] + [[str(i), t, "{{ }}", "{{ }}"] for i, t in enumerate(SUS, 1)], [1.1, 11.3, 1.8, 1.8], 9.5, centradas=(0, 2, 3))
+tabla([["N.º", "Afirmación", "U1", "U2"]] + [[str(i), t, PRU["U1"][f"sus{i}"], PRU["U2"][f"sus{i}"]] for i, t in enumerate(SUS, 1)]
+      + [["", "**Puntaje SUS**", C(S1), C(S2)]], [1.1, 11.3, 1.8, 1.8], 9.5, centradas=(0, 2, 3))
 H("Anexo C. Archivos de evidencia en el repositorio", 2)
 tabla([["Carpeta o archivo", "Contenido"],
        ["evidencia/axe/", "Resultados de axe-core por pantalla (JSON) e informe en imagen"],

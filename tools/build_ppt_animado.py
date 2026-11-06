@@ -200,25 +200,21 @@ notas(s, "El informe se generó con axe-core 4.10.2, el motor de axe DevTools, s
 
 # ====================== 5. PRUEBA CON USUARIOS ======================
 s = nueva()
-titulo(s, "Tres personas completaron la tarea sin ayuda, una con discapacidad auditiva")
-u1 = imagen(s, IM("prueba", "U1.png"), 0.8, 1.6, 2.5, 3.9, "Celular de la participante U1 mostrando la pantalla de ganancias")
-u2 = imagen(s, IM("prueba", "U2.png"), 0.8, 1.6, 2.5, 3.9, "Pantalla de ganancias durante la prueba de U2")
-u3 = imagen(s, IM("prueba", "U3.png"), 0.8, 1.6, 2.5, 3.9, "Diálogo de venta registrada durante la prueba de U3")
-forma(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.4, 1.4, 4.0, 5.4, MARRON, None, 0.04)
-texto(s, 0.7, 1.55, 3.4, 0.9, "100 %", 44, True, BLANCO, TITULO); texto(s, 0.7, 2.4, 3.4, 0.4, "efectividad: 3 de 3 personas", 16, False, DURAZNO)
-texto(s, 0.7, 3.0, 3.4, 0.9, "≈ 23 s", 44, True, BLANCO, TITULO); texto(s, 0.7, 3.85, 3.4, 0.7, "por tarea (KLM estimado: 14,4 s)", 16, False, DURAZNO)
-texto(s, 0.7, 4.65, 3.4, 0.9, "1 duda", 44, True, BLANCO, TITULO); texto(s, 0.7, 5.5, 3.4, 0.4, "observada en las 3 sesiones", 16, False, DURAZNO)
-chip_pendiente(s, 0.7, 6.1, 3.4, 0.55, "SUS: pendiente de datos")
-xs = [4.9, 7.65, 10.4]; casos = [("U1 · 40 años", "celular", "≈ 20 s"), ("U2 · 22 años", "discapacidad auditiva", "≈ 27 s"), ("U3 · 22 años", "bodega propia", "≈ 22 s")]
-caps = []
-for (a, b, c), x in zip(casos, xs):
-    caps.append(texto(s, x, 5.6, 2.6, 1.2, [a, b, c], 16, True, MARRON, alin=PP_ALIGN.CENTER))
-dxs = [x - 0.75 for x in xs]
+titulo(s, "Dos personas completaron la tarea sin ayuda, una con discapacidad auditiva")
+u1 = imagen(s, IM("prueba", "U1.png"), 1.0, 1.6, 3.0, 3.9, "Celular de la participante U1 mostrando la pantalla de ganancias")
+u2 = imagen(s, IM("prueba", "U2.png"), 1.0, 1.6, 3.0, 3.9, "Pantalla de ganancias durante la prueba de U2")
+forma(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.4, 1.4, 4.4, 5.4, MARRON, None, 0.04)
+texto(s, 0.7, 1.55, 3.8, 0.9, "100 %", 44, True, BLANCO, TITULO); texto(s, 0.7, 2.4, 3.8, 0.4, "efectividad: 2 de 2 personas", 16, False, DURAZNO)
+texto(s, 0.7, 3.0, 3.8, 0.9, "90 / 100", 44, True, BLANCO, TITULO); texto(s, 0.7, 3.85, 3.8, 0.7, "SUS promedio: 92,5 y 87,5, excelente", 16, False, DURAZNO)
+texto(s, 0.7, 4.65, 3.8, 0.9, "34 s · 53 s", 40, True, BLANCO, TITULO); texto(s, 0.7, 5.5, 3.8, 0.7, "solo la tarea (KLM estimado: 14,4 s)", 16, False, DURAZNO)
+texto(s, 0.7, 6.15, 3.8, 0.5, "1 duda observada", 18, True, BLANCO)
+xs = [5.6, 9.2]; casos = [("U1 · 40 años", "celular · SUS 92,5"), ("U2 · 22 años", "discapacidad auditiva · SUS 87,5")]
+caps = [texto(s, x, 5.7, 3.4, 1.0, list(c), 17, True, MARRON, alin=PP_ALIGN.CENTER) for c, x in zip(casos, xs)]
+dxs = [x - 1.0 for x in xs]
 animar(s, [[dict(kind="path", shape=u1, dx=dxs[0], dy=0, dur=1000), dict(kind="fade", shape=caps[0], dur=600, delay=600)],
-           [dict(kind="path", shape=u2, dx=dxs[1], dy=0, dur=1000), dict(kind="fade", shape=caps[1], dur=600, delay=600)],
-           [dict(kind="path", shape=u3, dx=dxs[2], dy=0, dur=1000), dict(kind="fade", shape=caps[2], dur=600, delay=600)]])
+           [dict(kind="path", shape=u2, dx=dxs[1], dy=0, dur=1000), dict(kind="fade", shape=caps[1], dur=600, delay=600)]])
 transicion(s, '<p:cover dir="l"/>')
-notas(s, "Tiempos medidos en los videos desde “empiece” hasta que aparece la ganancia (aprox. ±2 s): U1 20 s, U2 27 s, U3 22 s. U1 usó un celular real; U2 y U3 la computadora. U2 tiene discapacidad auditiva real: no se encontraron barreras en el sistema (no usa sonido); la barrera fue del protocolo, porque la tarea se dio también por escrito. Única duda: U2 fue primero a Ventas a registrar y luego encontró Nueva venta. El SUS se completa cuando estén las respuestas.")
+notas(s, "Dos sesiones grabadas. Tiempo del cronómetro de la hoja de prueba: U1 34,3 s y U2 53,4 s (U2 registró dos ventas). SUS: U1 92,5 y U2 87,5, ambos excelentes. U1 usó un celular; U2 una laptop y tiene discapacidad auditiva real: no se encontraron barreras en el sistema porque no usa sonido; la barrera fue del protocolo y se resolvió dando la tarea también por escrito. Única duda: U2 fue primero a Ventas a registrar y luego encontró Nueva venta. Limitación: son dos personas y ninguna tiene las limitaciones de Don Teo.")
 
 # ====================== 6. HALLAZGOS ======================
 s = nueva()
@@ -258,7 +254,7 @@ notas(s, "Abrir el sistema publicado y no usar el mouse: skip link con el primer
 # ====================== 8. CICLO DCU ======================
 s = nueva()
 titulo(s, "El ciclo se cerró: de un cuaderno a un sistema accesible")
-pasos = [("Problema", "Cuaderno y errores"), ("PA1", "Perfiles y GOMS"), ("PA2", "Figma · 12 errores"), ("PA3", "Código · 11 criterios · 3 pruebas")]
+pasos = [("Problema", "Cuaderno y errores"), ("PA1", "Perfiles y GOMS"), ("PA2", "Figma · 12 errores"), ("PA3", "Código · 11 criterios · 2 pruebas")]
 cheva = []
 for i, (a, b) in enumerate(pasos):
     x = 0.5 + i * 3.15; ult = i == len(pasos) - 1
@@ -270,11 +266,11 @@ animar(s, [[dict(kind="wipe", shape=x, dir="l", dur=600, delay=i * 450) for i, c
            [dict(kind="fade", shape=c[2], dur=500, delay=300 + i * 450) for i, c in enumerate(cheva)],
            [dict(kind="wipe", shape=frase, dir="l", dur=800)]])
 transicion(s, "<p:fade/>")
-notas(s, "Cada flecha tiene evidencia en el informe. El PA3 cerró con tres personas: dos comunes y una con discapacidad auditiva.")
+notas(s, "Cada flecha tiene evidencia en el informe. El PA3 cerró con dos personas: una adulta con negocio propio y una con discapacidad auditiva.")
 
 # ====================== 9. REFLEXIÓN ======================
 s = nueva(MARRON)
-fr = texto(s, 0.9, 2.0, 11.5, 2.8, "MercaTab ya funciona sin internet y sin mouse, y tres personas lo usaron sin ayuda.", 40, True, BLANCO, TITULO, ancla=MSO_ANCHOR.MIDDLE)
+fr = texto(s, 0.9, 2.0, 11.5, 2.8, "MercaTab ya funciona sin internet y sin mouse, y dos personas lo usaron sin ayuda.", 40, True, BLANCO, TITULO, ancla=MSO_ANCHOR.MIDDLE)
 pie = texto(s, 0.9, 6.2, 11.5, 0.5, "xyzccords.github.io/mercatab/app", 20, True, DURAZNO)
 animar(s, [[dict(kind="wipe", shape=fr, dir="l", dur=1200), dict(kind="fade", shape=pie, dur=800, delay=1000)]])
 transicion(s, '<p:wipe dir="r"/>')

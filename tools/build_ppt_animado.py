@@ -184,17 +184,19 @@ notas(s, "Los otros seis criterios (alt text, contraste, teclado, errores con te
 
 # ====================== 4. AXE ======================
 s = nueva()
-titulo(s, "axe-core no encontró violaciones en 10 pantallas del sistema")
+titulo(s, "axe-core y WAVE no encuentran errores en el sistema publicado")
 axe = imagen(s, IM("axe", "informe_axe.png"), 0.5, 1.5, 7.7, 4.9, "Informe de axe-core con cero violaciones en diez pantallas")
 stats = []
 for i, (g, t) in enumerate([("18 / 18", "pares de color ≥ 4,5:1"), ("0", "elementos táctiles < 44 px"), ("14 px", "texto más pequeño")]):
     stats.append((texto(s, 8.6, 1.5 + i * 1.5, 4.2, 0.9, g, 40, True, MARRON, TITULO), texto(s, 8.6, 2.35 + i * 1.5, 4.2, 0.5, t, 18, False, GRIS)))
-chip_pendiente(s, 8.6, 6.1, 4.2, 0.7, "Captura con la extensión axe/WAVE: pendiente")
+wave = forma(s, MSO_SHAPE.ROUNDED_RECTANGLE, 8.6, 6.0, 4.2, 0.85, VERDE, None, 0.15)
+wave_t = texto(s, 8.7, 6.0, 4.0, 0.85, ["WAVE en 3 pantallas:", "0 errores · AIM 10/10"], 16, True, BLANCO, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.MIDDLE)
 animar(s, [[dict(kind="wipe", shape=axe, dir="l", dur=900)],
            [dict(kind="wipe", shape=a, dir="d", dur=500, delay=i * 350) for i, (a, b) in enumerate(stats)] +
-           [dict(kind="fade", shape=b, dur=500, delay=250 + i * 350) for i, (a, b) in enumerate(stats)]])
+           [dict(kind="fade", shape=b, dur=500, delay=250 + i * 350) for i, (a, b) in enumerate(stats)] +
+           [dict(kind="wipe", shape=wave, dir="l", dur=600, delay=1200), dict(kind="fade", shape=wave_t, dur=500, delay=1500)]])
 transicion(s, "<p:fade/>")
-notas(s, "El informe se generó con axe-core 4.10.2, el motor de axe DevTools, sobre el sistema publicado. Falta repetirlo con la extensión en Chrome (axe DevTools o WAVE) en 3 pantallas y pegar la captura aquí.")
+notas(s, "El informe se generó con axe-core 4.10.2, el motor de axe DevTools, sobre el sistema publicado. La extensión WAVE se ejecutó sobre Inicio, Ventas y Agregar venta: primero marcó 1 error (referencia ARIA rota en el diálogo), se corrigió y la segunda pasada dio 0 errores, 0 contraste y 0 alertas, AIM Score 10/10. Las capturas están en el informe, sección 5.")
 
 # ====================== 5. PRUEBA CON USUARIOS ======================
 s = nueva()

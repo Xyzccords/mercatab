@@ -7,8 +7,8 @@ Todo lo que dependía de código, pruebas automáticas, informe y PPT ya está. 
 - Sitio: https://xyzccords.github.io/mercatab/app/
 Las dos URLs ya están en la portada del Word y en la sección 3.6.
 
-## 2. Captura con la extensión axe DevTools o WAVE (15 min)
-La consigna pide el reporte "sobre el sistema real" en al menos 3 pantallas. El informe usa el motor de axe por script; conviene repetirlo con la extensión en Chrome sobre el sitio publicado (Inicio, Ventas y Agregar venta) y pegar las capturas en la sección 5 del Word y en la diapositiva 4 del PPT.
+## 2. Captura WAVE: HECHA
+WAVE sobre el sitio publicado en Inicio, Ventas y Agregar venta: antes 1 error (referencia ARIA rota), después 0 errores, 0 contraste y 0 alertas, AIM 10/10. Ya está en el informe (sección 5) y en la diapositiva 4.
 
 ## 3. Prueba con usuarios: HECHA, falta el SUS
 Hay 3 sesiones grabadas (U1 celular, U2 discapacidad auditiva real, U3 bodega propia). Ya están en el informe (sección 6) y en el PPT (diapositiva 5): efectividad 100 %, tiempos medidos en los videos y las respuestas de la entrevista.

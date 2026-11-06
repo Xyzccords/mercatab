@@ -305,9 +305,14 @@ H("5. Evaluación con axe-core")
 P("Se ejecutó la extensión WAVE de WebAIM sobre el sitio publicado en 3 pantallas (Inicio, Ventas y Agregar venta): 0 errores de contraste y 0 alertas de contraste, y 1 error de referencia ARIA rota, ya corregido. Además se ejecutó axe-core 4.10.2, el motor que usa la extensión axe DevTools, sobre el sistema real en 10 pantallas, con las reglas WCAG 2.0 y 2.1 de nivel A y AA "
   "más buenas prácticas. El resultado fue de **0 violaciones** en todas. Además se midieron por separado el tamaño táctil, la tipografía, los textos alternativos y las etiquetas.", "j")
 figura(IM("axe", "informe_axe.png"), 15, "Figura 4. Informe de axe-core sobre las 10 pantallas del sistema real.", 12)
-P("[[Repetir el análisis con la extensión axe DevTools o WAVE en Chrome sobre al menos 3 pantallas y pegar aquí las capturas; este informe se generó con el motor por script]]", "j", 11)
+P("**WAVE antes de la corrección.** En las tres pantallas la extensión marcó 1 error («Broken ARIA reference») y 0 errores de contraste; en Agregar venta además 1 alerta («Possible heading»).", "j")
+figura(IM("wave", "antes_inicio.png"), 14, "Figura 4b. WAVE sobre Inicio antes de la corrección: 1 error de referencia ARIA rota.", 7)
+P("**WAVE después de la corrección.** Con el sitio publicado de nuevo, las tres pantallas dan 0 errores, 0 errores de contraste y 0 alertas, con AIM Score de 10 sobre 10.", "j")
+figura(IM("wave", "despues_inicio.png"), 14, "Figura 4c. WAVE sobre Inicio después de la corrección.", 7)
+figura(IM("wave", "despues_ventas.png"), 14, "Figura 4d. WAVE sobre Ventas después de la corrección.", 7)
+figura(IM("wave", "despues_agregar_venta.png"), 14, "Figura 4e. WAVE sobre Agregar venta después de la corrección.", 7)
 H("5.1 Defectos encontrados y corregidos", 2)
-P("axe no marcó fallos en la primera ejecución completa. Los defectos que se corrigieron salieron de las comprobaciones propias y de las pruebas de flujo:", "j")
+P("axe no marcó fallos en la primera ejecución completa. Los defectos que se corrigieron salieron de las comprobaciones propias, de las pruebas de flujo y de la extensión WAVE:", "j")
 tabla([["Hallazgo", "Cómo se detectó", "Corrección"],
        ["Dos enlaces dentro de frases (“Regístrate”, “Inicia sesión”) medían 20 px de alto", "Medición de tamaño táctil", "Pasaron a 44 px con display inline-flex"],
        ["La pantalla Ventas desbordaba a 320 px (scroll horizontal)", "Prueba de reflow a 320 y 640 px", "Filtros de fecha con auto-fit y min-width 0"],

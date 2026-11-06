@@ -377,7 +377,7 @@ H("6.5 Accesibilidad con la persona con discapacidad auditiva", 2)
 P("No se encontraron barreras en el sistema: no usa sonido ni video, y los mensajes de error, confirmación y estado son visuales y con texto. La barrera estuvo en el protocolo, "
   "porque las instrucciones eran habladas, y se resolvió entregando la tarea por escrito. Para próximas pruebas conviene tener el guion de la tarea escrito para todos los participantes. "
   "No hubo prueba con una persona con discapacidad visual o motora real: esos casos solo se comprobaron de forma automática (teclado, zoom y reflow, secciones 4 y 5.2).", "j")
-P("En la hoja el contexto de U2 quedó marcado como “lector de pantalla”, pero corresponde a su discapacidad auditiva: la hoja no tenía esa opción y ya se agregó. {{Confirmar con quien llenó la hoja que no se usó un lector de pantalla}}", "j", 11)
+P("En la hoja el contexto de U2 quedó marcado como “lector de pantalla”, pero corresponde a su discapacidad auditiva: la hoja no tenía esa opción y ya se agregó.", "j", 11)
 P(f"**Satisfacción (SUS).** U1 obtuvo {C(S1)} y U2 {C(S2)}, con promedio {C(SM)}: excelente en los dos casos. Las respuestas completas están en el Anexo B.", "j")
 
 # ============ 7. CONCLUSIONES ============

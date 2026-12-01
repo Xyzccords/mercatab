@@ -4,6 +4,8 @@ Ventas, productos y ganancias para bodegas y puestos de abarrotes. Funciona sin 
 
 Es solo frontend: HTML, CSS y JavaScript sin dependencias. Los datos se guardan en el navegador. La conexión con SUNAT (consulta de RUC y DNI, boleta y factura) es una **simulación** sin validez tributaria.
 
+**Sitio publicado:** https://xyzccords.github.io/mercatab/app/
+
 ## Cómo abrirlo
 
 Abrir `app/index.html` en el navegador. Para probar el service worker (uso sin conexión) hay que servirlo por http:

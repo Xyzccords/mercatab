@@ -6,6 +6,8 @@ Es solo frontend: HTML, CSS y JavaScript sin dependencias. Los datos se guardan 
 
 **Sitio publicado:** https://xyzccords.github.io/mercatab/app/
 
+**Componentes:** https://xyzccords.github.io/mercatab/app/componentes.html (botón, tarjeta de producto y barra inferior, con sus variantes y medidas)
+
 ## Cómo abrirlo
 
 Abrir `app/index.html` en el navegador. Para probar el service worker (uso sin conexión) hay que servirlo por http:

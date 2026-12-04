@@ -76,5 +76,8 @@ const UI = (() => {
       ${accion ? `<a class="boton boton--chico" href="${accion.href}">${icono(accion.ic || 'mas')}<span>${esc(accion.texto)}</span></a>` : ''}
     </div>`;
 
-  return { esc, dinero, isoLocal, fechaCorta, hora, fechaLarga, modal, confirmar, errorGuardar, aviso, campo, resumenErrores, encabezado };
+  const SECCIONES = [['inicio', 'Inicio'], ['productos', 'Productos'], ['ventas', 'Ventas'], ['ganancias', 'Ganancias'], ['perfil', 'Perfil']];
+  const barra = (activa = '', base = '') => SECCIONES.map(([id, texto]) => `<a href="${base}#/${id}" data-nav="${id}"${id === activa ? ' aria-current="page"' : ''}>${icono(id)}<span>${texto}</span></a>`).join('');
+
+  return { esc, dinero, isoLocal, fechaCorta, hora, fechaLarga, modal, confirmar, errorGuardar, aviso, campo, resumenErrores, encabezado, barra };
 })();

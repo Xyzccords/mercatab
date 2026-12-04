@@ -49,7 +49,7 @@ La consigna del PA3 dice que el código debe poder explicarse **línea por líne
 | Quitar el foco para mostrar la diferencia | Comentar la regla `:focus-visible` en `estilos.css` y recargar |
 | Cambiar el IGV | `sunat.js`, constante `IGV = 0.18` |
 | Cambiar desde qué monto la boleta pide DNI | `sunat.js`, constante `LIMITE_BOLETA_SIN_DNI = 700` |
-| Agregar una pestaña al menú | `app.js`: tabla `NAV` y tabla `RUTAS`; en `vistas.js` una función nueva; icono en `iconos.js` |
+| Agregar una pestaña al menú | `ui.js`: tabla `SECCIONES`; `app.js`: tabla `RUTAS`; en `vistas.js` una función nueva; icono en `iconos.js` |
 | Agregar un campo al producto (por ejemplo, marca) | `vistas.js` → `productoForm()`: el objeto `v`, el HTML con `campo({...})`, `leer()`, `validar()` y el objeto `p` al guardar |
 | Cambiar un mensaje de error | Buscar el texto en `vistas.js` (están dentro de `validar()`) |
 | Hacer un botón más grande | `estilos.css`, `.boton { min-height: 48px }` |

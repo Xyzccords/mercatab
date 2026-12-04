@@ -1,8 +1,8 @@
 // Guarda los archivos de la app para que abra sin internet.
-const CACHE = 'mercatab-v2';
+const CACHE = 'mercatab-v3';
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/estilos.css',
-  'js/iconos.js', 'js/ui.js', 'js/datos.js', 'js/sunat.js', 'js/vistas.js', 'js/app.js',
+  'js/iconos.js', 'js/ui.js', 'js/datos.js', 'js/sunat.js', 'js/vistas.js', 'js/app.js', 'componentes.html', 'js/componentes.js',
   'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'img/icono.svg',
   'img/aceite.jpg', 'img/azucar.jpg', 'img/arroz.jpg', 'img/leche.jpg'
 ];

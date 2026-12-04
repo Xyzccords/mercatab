@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componentes · MercaTab</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+<style>
+  .guia { max-width: 920px; margin: 0 auto; min-height: 100vh; background: var(--crema); padding: var(--e4) var(--e3) var(--e5); }
+  .guia h1 { font-size: 1.75rem; margin-bottom: var(--e2); }
+  .guia section { margin-top: var(--e5); }
+  .guia code { font-size: .875rem; overflow-wrap: anywhere; }
+  .muestras { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--e3); }
+  .muestras--anchas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+  .muestra { margin: 0; display: grid; gap: var(--e2); align-content: start; }
+  .muestra__pieza { display: grid; align-content: center; justify-items: start; min-height: 80px; }
+  .muestra__pieza--llena { justify-items: stretch; }
+  .muestra figcaption { font-size: .875rem; color: var(--tinta-2); }
+  .muestra figcaption strong { display: block; color: var(--tinta); font-size: 1rem; }
+  .guia .barra { position: static; border: 1px solid var(--linea-suave); border-radius: 14px; }
+  @media (max-width: 359px) { .guia .barra { margin-inline: calc(-1 * var(--e3)); border-width: 1px 0; border-radius: 0; } }
+  .guia .segmentado { margin: 0; }
+  .colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--e3); margin: 0; padding: 0; list-style: none; }
+  .colores i { display: block; height: 56px; border-radius: 10px; border: 1px solid var(--linea); margin-bottom: var(--e1); }
+  .pantallas { display: flex; flex-wrap: wrap; gap: var(--e2); margin: 0; padding: 0; list-style: none; }
+</style>
+</head>
+<body>
+<main class="guia">
+  <p><a class="boton boton--sec boton--chico" href="index.html">Abrir la aplicación</a></p>
+  <h1>Componentes de MercaTab</h1>
+  <p>Cada pieza se define una sola vez en el código y las pantallas la reutilizan: un cambio en la definición llega a todas. Las medidas bajo cada muestra se toman en esta misma página.</p>
+
+  <section aria-labelledby="t-colores">
+    <h2 id="t-colores">Color y letra</h2>
+    <ul class="colores">
+      <li><i style="background:var(--marron)"></i><strong>Marrón</strong><br>#7B4A2D · acciones y títulos</li>
+      <li><i style="background:var(--crema)"></i><strong>Crema</strong><br>#F5ECE8 · fondo</li>
+      <li><i style="background:var(--tinta)"></i><strong>Tinta</strong><br>#2B2118 · texto</li>
+      <li><i style="background:var(--durazno)"></i><strong>Durazno</strong><br>#F4A27A · acento: sección activa</li>
+      <li><i style="background:var(--rojo)"></i><strong>Rojo</strong><br>#B3261E · solo peligro y error</li>
+    </ul>
+    <p>Letra: Atkinson Hyperlegible. Títulos de 24 y 20 px, texto de 16 px y nada por debajo de 14 px.</p>
+  </section>
+
+  <section aria-labelledby="t-boton">
+    <h2 id="t-boton">1. Botón</h2>
+    <p><code>css/estilos.css</code>, clase <code>.boton</code> y sus variantes.</p>
+    <div class="muestras" id="botones"></div>
+  </section>
+
+  <section aria-labelledby="t-tarjeta">
+    <h2 id="t-tarjeta">2. Tarjeta de producto</h2>
+    <p><code>js/vistas.js</code>, función <code>tarjetaProducto()</code>. Los productos de esta página son de ejemplo.</p>
+    <div class="muestras muestras--anchas" id="tarjetas"></div>
+  </section>
+
+  <section aria-labelledby="t-barra">
+    <h2 id="t-barra">3. Barra inferior</h2>
+    <p><code>js/ui.js</code>, función <code>barra()</code>. Una variante por sección activa.</p>
+    <div class="muestras muestras--anchas" id="barras"></div>
+  </section>
+
+  <section aria-labelledby="t-otros">
+    <h2 id="t-otros">Otras piezas que se repiten</h2>
+    <div class="muestras" id="otros"></div>
+  </section>
+
+  <section aria-labelledby="t-pantallas">
+    <h2 id="t-pantallas">Pantallas que usan estas piezas</h2>
+    <ul class="pantallas" id="pantallas"></ul>
+  </section>
+</main>
+
+<dialog id="modal"></dialog>
+
+<script defer src="js/iconos.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/vistas.js"></script>
+<script defer src="js/componentes.js"></script>
+</body>
+</html>

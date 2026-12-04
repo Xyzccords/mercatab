@@ -30,8 +30,7 @@
     ['comprobantes/:id', (c, p) => Vistas.comprobante(c, p)]
   ];
 
-  const NAV = [['inicio', 'Inicio'], ['productos', 'Productos'], ['ventas', 'Ventas'], ['ganancias', 'Ganancias'], ['perfil', 'Perfil']];
-  barra.innerHTML = NAV.map(([id, texto]) => `<a href="#/${id}" data-nav="${id}">${icono(id)}<span>${texto}</span></a>`).join('');
+  barra.innerHTML = UI.barra();
 
   function buscarRuta(ruta) {
     const partes = ruta.split('/');

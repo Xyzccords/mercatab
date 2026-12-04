@@ -14,6 +14,20 @@ const Vistas = (() => {
     ? `<img class="fila__foto" src="${esc(p.foto)}" alt="${esc(p.altFoto || 'Foto de ' + p.nombre)}" width="64" height="64">`
     : `<span class="fila__foto fila__foto--vacia" aria-hidden="true">${icono('productos')}</span>`;
 
+  const tarjetaProducto = (p, base = '') => `
+    <li class="fila">
+      ${fotoDe(p)}
+      <div class="fila__texto">
+        <p class="fila__titulo">${esc(p.nombre)}</p>
+        <p class="fila__precio">${dinero(p.precio)}</p>
+        <p class="fila__detalle">Stock: ${p.stock} ${esc(p.unidad)}${p.stock <= 5 ? ' · <strong>Stock bajo</strong>' : ''}</p>
+      </div>
+      <div class="acciones">
+        <a class="boton boton--icono boton--sec" href="${base}#/productos/editar/${p.id}" aria-label="Editar ${esc(p.nombre)}">${icono('lapiz')}</a>
+        <button type="button" class="boton boton--icono boton--peligro" data-accion="eliminar" data-id="${p.id}" aria-label="Eliminar ${esc(p.nombre)}">${icono('papelera')}</button>
+      </div>
+    </li>`;
+
   /* ---------- Inicio ---------- */
   function inicio() {
     return { titulo: 'Inicio', nav: 'inicio', montar(root) {
@@ -51,19 +65,7 @@ const Vistas = (() => {
       const filas = () => {
         const ps = Datos.productos().filter(p => p.nombre.toLowerCase().includes(filtro.trim().toLowerCase()));
         if (!ps.length) return `<div class="vacio"><p>${filtro ? 'Ningún producto coincide con la búsqueda.' : 'Aún no tienes productos.'}</p>${filtro ? '' : '<a class="boton" href="#/productos/nuevo">Agregar el primero</a>'}</div>`;
-        return `<ul class="lista">${ps.map(p => `
-          <li class="fila">
-            ${fotoDe(p)}
-            <div class="fila__texto">
-              <p class="fila__titulo">${esc(p.nombre)}</p>
-              <p class="fila__precio">${dinero(p.precio)}</p>
-              <p class="fila__detalle">Stock: ${p.stock} ${esc(p.unidad)}${p.stock <= 5 ? ' · <strong>Stock bajo</strong>' : ''}</p>
-            </div>
-            <div class="acciones">
-              <a class="boton boton--icono boton--sec" href="#/productos/editar/${p.id}" aria-label="Editar ${esc(p.nombre)}">${icono('lapiz')}</a>
-              <button type="button" class="boton boton--icono boton--peligro" data-accion="eliminar" data-id="${p.id}" aria-label="Eliminar ${esc(p.nombre)}">${icono('papelera')}</button>
-            </div>
-          </li>`).join('')}</ul>`;
+        return `<ul class="lista">${ps.map(p => tarjetaProducto(p)).join('')}</ul>`;
       };
       root.innerHTML = `
         ${encabezado('Productos', { ic: 'productos', accion: { href: '#/productos/nuevo', texto: 'Nuevo producto' } })}
@@ -713,5 +715,5 @@ const Vistas = (() => {
     } };
   }
 
-  return { inicio, productos, productoForm, ventas, ventaForm, ganancias, perfil, login: ctx => formularioCuenta(ctx, false), registro: ctx => formularioCuenta(ctx, true), premium, negocio, comprobantes, comprobante };
+  return { tarjetaProducto, inicio, productos, productoForm, ventas, ventaForm, ganancias, perfil, login: ctx => formularioCuenta(ctx, false), registro: ctx => formularioCuenta(ctx, true), premium, negocio, comprobantes, comprobante };
 })();
